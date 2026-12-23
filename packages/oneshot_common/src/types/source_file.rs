@@ -38,7 +38,7 @@ impl SourceFile {
         path_bufs.into_iter().map(Self::from_path_buf).collect()
     }
 
-    pub fn to_xml(&self) -> Result<String, quick_xml::DeError> {
+    pub fn to_xml(&self) -> Result<String, quick_xml::SeError> {
         to_string(self)
     }
 
@@ -59,7 +59,7 @@ impl SourceFile {
             .collect()
     }
 
-    pub fn to_xml_many<'a>(files: impl IntoIterator<Item = &'a Self>) -> Result<Vec<String>, quick_xml::DeError> {
+    pub fn to_xml_many<'a>(files: impl IntoIterator<Item = &'a Self>) -> Result<Vec<String>, quick_xml::SeError> {
         files.into_iter().map(Self::to_xml).collect()
     }
 }
@@ -89,5 +89,5 @@ impl TryFrom<PathBuf> for SourceFile {
 #[derive(Error, Display, From, Debug)]
 pub enum FromPathBufToXmlIfExists {
     TheIoError(io::Error),
-    TheXmlError(quick_xml::DeError),
+    TheXmlError(quick_xml::SeError),
 }
